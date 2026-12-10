@@ -18,6 +18,7 @@ import requests
 import urllib3
 from langchain_core.tools import tool
 from shared.config import config
+from shared.scope import enforce_target_scope
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -30,11 +31,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (SecurityResearch/LabSession)"}
 # ─────────────────────────────────────────────────────────────
 
 def _enforce_scope(target: str) -> None:
-    if not any(a in target for a in config.ALLOWED_TARGETS):
-        raise ValueError(
-            f"SCOPE VIOLATION: '{target}' is outside the authorized lab scope.\n"
-            f"Authorized targets: {config.ALLOWED_TARGETS}"
-        )
+    # Parse and compare the hostname exactly; never use substring matching.
+    enforce_target_scope(target)
 
 
 # ─────────────────────────────────────────────────────────────
