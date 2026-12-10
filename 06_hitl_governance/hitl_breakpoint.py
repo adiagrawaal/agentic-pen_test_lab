@@ -75,7 +75,7 @@ if __name__ == "__main__":
     print("  [x] Rollback plan in place")
 
     from shared.gui_input import gui_input
-approval = gui_input("\nProceed with exploitation? (yes/no): ").strip().lower()
+    approval = gui_input("\nProceed with exploitation? (yes/no): ").strip().lower()
 
     if approval == "yes":
         print("\n[HITL] Approval granted. Resuming...")
